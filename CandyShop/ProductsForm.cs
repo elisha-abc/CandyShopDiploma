@@ -13,8 +13,8 @@ namespace CandyShop
         {
             InitializeComponent();
 
-            
-            
+
+
         }
 
         private void ProductsForm_Load(object sender, EventArgs e)
@@ -55,6 +55,7 @@ namespace CandyShop
             StyleButton(btnClear, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
             StyleButton(btnSearch, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
             StyleButton(btnResetFilter, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
+            StyleButton(btnDeletedProducts, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
 
             LoadCategories();
             LoadSuppliers();
@@ -192,8 +193,9 @@ namespace CandyShop
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN Suppliers s ON p.SupplierId = s.Id
                 LEFT JOIN Warehouse w ON p.Id = w.ProductId
-                WHERE (@search = '' OR p.Name LIKE '%' + @search + '%')
-                  AND (@cat = 0 OR p.CategoryId = @cat)
+                WHERE p.IsDeleted = 0
+  AND (@search = '' OR p.Name LIKE '%' + @search + '%')
+  AND (@cat = 0 OR p.CategoryId = @cat)
                 GROUP BY 
                     p.Id, p.Name, c.Name, s.Name, p.Price, p.Unit
                 ORDER BY p.Name";
@@ -491,7 +493,11 @@ namespace CandyShop
                         }
                     }
 
-                    string deleteQuery = "DELETE FROM Products WHERE Id = @Id";
+                    string deleteQuery = @"
+    UPDATE Products
+    SET IsDeleted = 1,
+        DeletedAt = GETDATE()
+    WHERE Id = @Id";
                     using (SqlCommand command = new SqlCommand(deleteQuery, connection))
                     {
                         command.Parameters.AddWithValue("@Id", selectedProductId);
@@ -581,6 +587,14 @@ namespace CandyShop
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+
+        private void btnDeletedProducts_Click(object sender, EventArgs e)
+        {
+            DeletedProductsForm form = new DeletedProductsForm();
+            form.ShowDialog();
+
+            LoadProducts();
         }
     }
 }

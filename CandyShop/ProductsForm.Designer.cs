@@ -50,6 +50,7 @@
             cmbFilterCategory = new ComboBox();
             btnSearch = new Button();
             btnResetFilter = new Button();
+            btnDeletedProducts = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
             SuspendLayout();
             // 
@@ -248,11 +249,22 @@
             btnResetFilter.UseVisualStyleBackColor = true;
             btnResetFilter.Click += btnResetFilter_Click;
             // 
+            // btnDeletedProducts
+            // 
+            btnDeletedProducts.Location = new Point(499, 139);
+            btnDeletedProducts.Name = "btnDeletedProducts";
+            btnDeletedProducts.Size = new Size(448, 43);
+            btnDeletedProducts.TabIndex = 22;
+            btnDeletedProducts.Text = "Удалённые товары";
+            btnDeletedProducts.UseVisualStyleBackColor = true;
+            btnDeletedProducts.Click += btnDeletedProducts_Click;
+            // 
             // ProductsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(984, 561);
+            Controls.Add(btnDeletedProducts);
             Controls.Add(btnResetFilter);
             Controls.Add(btnSearch);
             Controls.Add(cmbFilterCategory);
@@ -308,5 +320,6 @@
         private ComboBox cmbFilterCategory;
         private Button btnSearch;
         private Button btnResetFilter;
+        private Button btnDeletedProducts;
     }
 }

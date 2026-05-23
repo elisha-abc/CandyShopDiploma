@@ -346,7 +346,7 @@ namespace CandyShop
         private void btnImportWarehouse_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "CSV Files|*.csv";
+            ofd.Filter = "CSV и Excel файлы|*.csv;*.xlsx|CSV Files|*.csv|Excel Files|*.xlsx";
 
             if (ofd.ShowDialog() != DialogResult.OK)
                 return;
