@@ -8,6 +8,7 @@ namespace CandyShop
     public partial class WarehouseForm : Form
     {
         private int selectedId = -1;
+        private Guid? lastImportGroup = null;
 
         public WarehouseForm()
         {
@@ -46,6 +47,7 @@ namespace CandyShop
             StyleButton(btnDelete, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
             StyleButton(btnClear, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
             StyleButton(btnImportWarehouse, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
+            StyleButton(btnUndoImport, System.Drawing.Color.White, System.Drawing.Color.FromArgb(40, 40, 40));
 
             LoadProducts();
             LoadWarehouse();
@@ -196,8 +198,10 @@ namespace CandyShop
                         END
                         ELSE
                         BEGIN
-                            INSERT INTO Warehouse (ProductId, Quantity, ReceiptDate, ExpiryDate)
-                            VALUES (@ProductId, @Quantity, @ReceiptDate, @ExpiryDate)
+INSERT INTO Warehouse 
+(ProductId, Quantity, ReceiptDate, ExpiryDate, ImportGroup)
+VALUES 
+(@ProductId, @Quantity, @ReceiptDate, @ExpiryDate, @ImportGroup)
                         END";
 
                     using (SqlCommand cmd = new SqlCommand(query, connection))
@@ -345,6 +349,7 @@ namespace CandyShop
 
         private void btnImportWarehouse_Click(object sender, EventArgs e)
         {
+            
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = "CSV и Excel файлы|*.csv;*.xlsx|CSV Files|*.csv|Excel Files|*.xlsx";
 
@@ -358,6 +363,9 @@ namespace CandyShop
                 using (SqlConnection connection = DatabaseHelper.GetConnection())
                 {
                     connection.Open();
+
+                    Guid importGroup = Guid.NewGuid();
+                    lastImportGroup = importGroup;
 
                     for (int i = 1; i < lines.Length; i++)
                     {
@@ -456,8 +464,8 @@ SELECT Id FROM Products WHERE Name = @Name;";
                         }
 
                         string warehouseQuery = @"
-INSERT INTO Warehouse (ProductId, Quantity, ReceiptDate, ExpiryDate)
-VALUES (@ProductId, @Quantity, @ReceiptDate, @ExpiryDate);";
+    INSERT INTO Warehouse (ProductId, Quantity, ReceiptDate, ExpiryDate, ImportGroup)
+    VALUES (@ProductId, @Quantity, @ReceiptDate, @ExpiryDate, @ImportGroup)";
 
                         using (SqlCommand cmd = new SqlCommand(warehouseQuery, connection))
                         {
@@ -465,6 +473,7 @@ VALUES (@ProductId, @Quantity, @ReceiptDate, @ExpiryDate);";
                             cmd.Parameters.AddWithValue("@Quantity", quantity);
                             cmd.Parameters.AddWithValue("@ReceiptDate", receiptDate.Date);
                             cmd.Parameters.AddWithValue("@ExpiryDate", expiryDate.Date);
+                            cmd.Parameters.AddWithValue("@ImportGroup", importGroup);
                             cmd.ExecuteNonQuery();
                         }
 
@@ -475,11 +484,27 @@ VALUES (@ProductId, @Quantity, @ReceiptDate, @ExpiryDate);";
                 LoadProducts();
                 LoadWarehouse();
 
-                MessageBox.Show("Импорт завершён.");
+                MessageBox.Show(
+    "Импорт поступлений успешно завершён.",
+    "Импорт",
+    MessageBoxButtons.OK,
+    MessageBoxIcon.Information);
             }
-            catch (Exception ex)
+            catch (FormatException)
             {
-                MessageBox.Show("Ошибка импорта: " + ex.Message);
+                MessageBox.Show(
+                    "Ошибка импорта: в файле есть некорректные данные.\n\nПроверьте, что в колонке количества указаны только числа.",
+                    "Ошибка импорта",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "Не удалось выполнить импорт файла.\n\nПроверьте правильность заполнения файла и попробуйте снова.",
+                    "Ошибка импорта",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
@@ -491,5 +516,67 @@ VALUES (@ProductId, @Quantity, @ReceiptDate, @ExpiryDate);";
             dtpReceiptDate.Value = DateTime.Now;
             dtpExpiryDate.Value = DateTime.Now;
         }
+
+        private void btnUndoImport_Click(object sender, EventArgs e)
+        {
+            if (lastImportGroup == null)
+            {
+                MessageBox.Show(
+                    "Нет импорта для отмены.",
+                    "Отмена импорта",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Отменить последний импорт поступлений?",
+                "Подтверждение",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                using (SqlConnection connection = DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"
+                DELETE FROM Warehouse
+                WHERE ImportGroup = @ImportGroup";
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@ImportGroup", lastImportGroup);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                Logger.Add("Отменён последний импорт поступлений.");
+
+                LoadWarehouse();
+
+                MessageBox.Show(
+                    "Последний импорт успешно отменён.",
+                    "Отмена импорта",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                lastImportGroup = null;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Ошибка отмены импорта: " + ex.Message,
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
     }
+    
 }

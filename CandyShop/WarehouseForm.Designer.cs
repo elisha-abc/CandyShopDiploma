@@ -42,6 +42,7 @@
             dtpReceiptDate = new DateTimePicker();
             dtpExpiryDate = new DateTimePicker();
             btnImportWarehouse = new Button();
+            btnUndoImport = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvWarehouse).BeginInit();
             SuspendLayout();
             // 
@@ -161,7 +162,7 @@
             // 
             // btnImportWarehouse
             // 
-            btnImportWarehouse.Location = new Point(534, 62);
+            btnImportWarehouse.Location = new Point(534, 11);
             btnImportWarehouse.Name = "btnImportWarehouse";
             btnImportWarehouse.Size = new Size(219, 74);
             btnImportWarehouse.TabIndex = 13;
@@ -169,11 +170,22 @@
             btnImportWarehouse.UseVisualStyleBackColor = true;
             btnImportWarehouse.Click += btnImportWarehouse_Click;
             // 
+            // btnUndoImport
+            // 
+            btnUndoImport.Location = new Point(534, 91);
+            btnUndoImport.Name = "btnUndoImport";
+            btnUndoImport.Size = new Size(219, 74);
+            btnUndoImport.TabIndex = 14;
+            btnUndoImport.Text = "Отменить импорт";
+            btnUndoImport.UseVisualStyleBackColor = true;
+            btnUndoImport.Click += btnUndoImport_Click;
+            // 
             // WarehouseForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnUndoImport);
             Controls.Add(btnImportWarehouse);
             Controls.Add(dtpExpiryDate);
             Controls.Add(dtpReceiptDate);
@@ -212,5 +224,6 @@
         private DateTimePicker dtpReceiptDate;
         private DateTimePicker dtpExpiryDate;
         private Button btnImportWarehouse;
+        private Button btnUndoImport;
     }
 }
