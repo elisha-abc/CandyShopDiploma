@@ -168,7 +168,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "SalesForm";
-            Text = "SalesForm";
+            Text = "Продажи";
             Load += SalesForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvSales).EndInit();
             ResumeLayout(false);

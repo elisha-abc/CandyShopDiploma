@@ -47,7 +47,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(dgvLogs);
             Name = "LogsForm";
-            Text = "LogsForm";
+            Text = "Журнал действий";
             Load += LogsForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvLogs).EndInit();
             ResumeLayout(false);

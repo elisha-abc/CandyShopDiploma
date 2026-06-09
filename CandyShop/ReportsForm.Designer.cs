@@ -207,7 +207,7 @@
             Controls.Add(dtpDateFrom);
             Controls.Add(label1);
             Name = "ReportsForm";
-            Text = "ReportsForm";
+            Text = "Отчеты";
             Load += ReportsForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvReports).EndInit();
             ResumeLayout(false);

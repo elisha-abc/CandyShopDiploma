@@ -60,7 +60,7 @@
             Controls.Add(btnRestore);
             Controls.Add(dgvDeletedProducts);
             Name = "DeletedProductsForm";
-            Text = "DeletedProductsForm";
+            Text = "Восстоновление товара";
             Load += DeletedProductsForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvDeletedProducts).EndInit();
             ResumeLayout(false);

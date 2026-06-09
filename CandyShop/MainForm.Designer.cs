@@ -167,7 +167,7 @@
             Controls.Add(btnProducts);
             Controls.Add(lblTitle);
             Name = "MainForm";
-            Text = "MainForm";
+            Text = "Главная страница";
             Load += MainForm_Load;
             ResumeLayout(false);
             PerformLayout();

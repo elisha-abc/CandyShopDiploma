@@ -201,7 +201,7 @@
             Controls.Add(lblQuantity);
             Controls.Add(lblProduct);
             Name = "WarehouseForm";
-            Text = "WarehouseForm";
+            Text = "Склад";
             Load += WarehouseForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvWarehouse).EndInit();
             ResumeLayout(false);

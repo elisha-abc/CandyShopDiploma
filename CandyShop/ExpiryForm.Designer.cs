@@ -32,11 +32,11 @@
             numDays = new NumericUpDown();
             btnLoad = new Button();
             dgvExpiry = new DataGridView();
-            btnWriteOff = new Button();
             colProduct = new DataGridViewTextBoxColumn();
             colQuantity = new DataGridViewTextBoxColumn();
             colExpiryDate = new DataGridViewTextBoxColumn();
             colDaysLeft = new DataGridViewTextBoxColumn();
+            btnWriteOff = new Button();
             ((System.ComponentModel.ISupportInitialize)numDays).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvExpiry).BeginInit();
             SuspendLayout();
@@ -76,16 +76,6 @@
             dgvExpiry.Size = new Size(755, 277);
             dgvExpiry.TabIndex = 3;
             // 
-            // btnWriteOff
-            // 
-            btnWriteOff.Location = new Point(135, 91);
-            btnWriteOff.Name = "btnWriteOff";
-            btnWriteOff.Size = new Size(186, 52);
-            btnWriteOff.TabIndex = 4;
-            btnWriteOff.Text = "Списать просроченные";
-            btnWriteOff.UseVisualStyleBackColor = true;
-            btnWriteOff.Click += btnWriteOff_Click;
-            // 
             // colProduct
             // 
             colProduct.HeaderText = "Товар";
@@ -106,6 +96,16 @@
             colDaysLeft.HeaderText = "Осталось дней";
             colDaysLeft.Name = "colDaysLeft";
             // 
+            // btnWriteOff
+            // 
+            btnWriteOff.Location = new Point(135, 91);
+            btnWriteOff.Name = "btnWriteOff";
+            btnWriteOff.Size = new Size(186, 52);
+            btnWriteOff.TabIndex = 4;
+            btnWriteOff.Text = "Списать просроченные";
+            btnWriteOff.UseVisualStyleBackColor = true;
+            btnWriteOff.Click += btnWriteOff_Click;
+            // 
             // ExpiryForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -117,7 +117,7 @@
             Controls.Add(numDays);
             Controls.Add(label1);
             Name = "ExpiryForm";
-            Text = "ExpiryForm";
+            Text = "Сроки годности";
             Load += ExpiryForm_Load;
             ((System.ComponentModel.ISupportInitialize)numDays).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvExpiry).EndInit();
